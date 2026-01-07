@@ -1,0 +1,99 @@
+/* Course Viewer Specific Styles */
+
+.course-viewer-grid {
+  display: flex !important;
+  gap: 1rem;
+  height: calc(100vh - 180px);
+  transition: all 0.3s ease;
+  min-height: 600px;
+  width: 100%;
+}
+
+.course-viewer-grid.with-panels {
+  /* Flexbox gérera automatiquement la disposition */
+}
+
+.course-viewer-grid.without-panels {
+  /* PDF prend toute la largeur quand aucun panneau n'est affiché */
+}
+
+.flashcards-panel {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+  border: 1px solid #e0e7ff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  height: 100%;
+}
+
+.summary-panel {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+  border: 1px solid #d1fae5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  height: 100%;
+}
+
+.pdf-viewer-container {
+  background: #f1f5f9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+}
+
+/* Responsive - sur tablettes, empiler verticalement si les 3 panneaux sont ouverts */
+@media (max-width: 1200px) {
+  .course-viewer-grid {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 180px);
+  }
+  
+  .pdf-viewer-container {
+    min-height: 400px;
+    max-width: 100%;
+  }
+  
+  .flashcards-panel,
+  .summary-panel {
+    min-width: 100%;
+    max-width: 100%;
+    height: 350px;
+  }
+}
+
+/* Sur petits écrans (mobiles), disposition verticale obligatoire */
+@media (max-width: 768px) {
+  .course-viewer-grid {
+    flex-direction: column !important;
+    height: auto;
+    min-height: calc(100vh - 180px);
+  }
+  
+  .pdf-viewer-container {
+    min-height: 400px;
+    max-width: 100%;
+  }
+  
+  .flashcards-panel,
+  .summary-panel {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+  }
+}

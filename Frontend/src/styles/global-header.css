@@ -1,0 +1,111 @@
+/* ===================================
+   GLOBAL HEADER STYLES - TOUS LES HEADERS FIXES
+   Ce fichier garantit que tous les headers sont:
+   - Fixés en haut de la page
+   - Avec un fond blanc
+   - Sur toute la largeur horizontale
+=================================== */
+
+/* Header fixe pour toutes les pages */
+.student-header,
+.teacher-header,
+.admin-header,
+.landing-header,
+.auth-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  background: white !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  z-index: 900 !important;
+  min-height: 70px !important;
+  overflow: visible !important;
+}
+
+/* Contenu du header sur toute la largeur */
+.header-content {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: white !important;
+  padding: 1rem 1.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+/* Empêcher le débordement des éléments du header */
+.header-left,
+.header-actions {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.header-actions {
+  gap: 1rem !important;
+  margin-right: 1rem !important;
+}
+
+/* Ajuster le contenu principal pour compenser le header fixe */
+.main-content-wrapper,
+.student-main-content,
+.teacher-main-content,
+.admin-main-content {
+  margin-top: 70px !important;
+}
+
+/* Pour les pages avec wrapper */
+.login-wrapper,
+.login-page-wrapper,
+.hero-section {
+  margin-top: 80px !important;
+}
+
+/* S'assurer que le body ne scroll pas sous le header */
+body {
+  padding-top: 0 !important;
+}
+
+/* Responsive - mobile */
+@media (max-width: 768px) {
+  .student-header,
+  .teacher-header,
+  .admin-header,
+  .landing-header,
+  .auth-header {
+    min-height: 60px !important;
+  }
+  
+  .header-content {
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .header-actions {
+    gap: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+  
+  .main-content-wrapper,
+  .student-main-content,
+  .teacher-main-content,
+  .admin-main-content {
+    margin-top: 60px !important;
+  }
+  
+  .login-wrapper,
+  .login-page-wrapper,
+  .hero-section {
+    margin-top: 70px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 0.4rem !important;
+    margin-right: 0.25rem !important;
+  }
+}

@@ -1,0 +1,469 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.login-wrapper {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 50%, #dbeafe 100%);
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  margin-top: 80px;
+}
+
+.login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1200px;
+  width: 100%;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.18);
+}
+
+.form-card {
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+}
+
+.hero-side {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+  padding: 4rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.big-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  line-height: 1.7;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 2rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #1e1b4b;
+}
+/* Supprime TOUT soulignement et couleur bizarre sur le logo cliquable */
+.logo-link {
+  text-decoration: none !important;    /* pas de underline */
+  color: inherit !important;           /* garde la couleur du parent (noir ou blanc selon le thème) */
+  border: none !important;
+  outline: none !important;
+}
+
+.logo-link:hover {
+  text-decoration: none !important;
+}
+
+.logo-link h1 {
+  margin: 0;
+  transition: color 0.3s ease;         /* optionnel : joli effet au survol */
+}
+
+.logo-link:hover h1 {
+  color: #7c3aed;                      /* violet au survol – tu peux changer ou supprimer */
+}
+
+/* Si tu as un reset CSS qui met des lignes rouges sur les liens (très fréquent) */
+.logo-link::after,
+.logo-link::before {
+  content: none !important;
+}
+.logo-icon {
+  font-size: 3.2rem;
+  color: #7c3aed;
+}
+
+.form-card h2 {
+  font-size: 2.2rem;
+  font-weight: 750;
+  color: #1e1b4b;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+/* Inputs */
+.form-card input,
+.form-card select {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  border: 2px solid #e0e7ff;
+  border-radius: 16px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: #fdfbff;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 4px rgba(124,62,237,0.15);
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.link {
+  color: #7c3aed;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover { text-decoration: underline; }
+
+/* Boutons */
+.btn-primary {
+  width: 100%;
+  padding: 1.1rem;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  box-shadow: 0 10px 30px rgba(124,62,237,0.35);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(124,62,237,0.45);
+}
+
+.btn-google {
+  width: 100%;
+  padding: 1rem;
+  background: white;
+  border: 2px solid #e0e7ff;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 1rem 0;
+  transition: all 0.3s;
+}
+
+.btn-google:hover {
+  border-color: #7c3aed;
+  background: #f8f5ff;
+}
+
+.divider {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #aaa;
+  position: relative;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+}
+
+.divider span { background: white; padding: 0 1rem; }
+
+/* Switch text */
+.switch-text {
+  text-align: center;
+  margin-top: 2rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+.switch-link {
+  color: #7c3aed;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-link:hover { text-decoration: underline; }
+
+.error {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-side { padding: 3rem 2rem; }
+  .big-icon { font-size: 4rem; }
+  .hero-content h1 { font-size: 2.4rem; }
+}
+
+@media (max-width: 576px) {
+  .form-card { padding: 2.5rem 2rem; }
+  .name-row { grid-template-columns: 1fr; }
+}
+/* ====================== RESET PASSWORD PAGE ====================== */
+
+.login-page-wrapper {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 50%, #dbeafe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  margin-top: 80px;
+}
+
+/* Carte principale centrée */
+.page-content {
+  width: 100%;
+  max-width: 480px;               /* belle largeur, pas trop large */
+}
+
+.form-section {
+  background: white;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Logo en haut */
+.logo-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 2rem;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1e1b4b;
+}
+
+.book-icon {
+  font-size: 3.4rem;
+  color: #7c3aed;
+}
+
+.logo-header h1 {
+  margin: 0;
+  color: #1e1b4b;
+}
+
+/* Titre */
+.form-section h2 {
+  font-size: 2rem;
+  font-weight: 750;
+  color: #1e1b4b;
+  margin-bottom: 1.5rem;
+}
+
+/* Messages succès / erreur */
+.error-msg {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Champ de saisie + icône œil */
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.98rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  padding-right: 50px;               /* place pour l'œil */
+  border: 2px solid #e0e7ff;
+  border-radius: 16px;
+  font-size: 1rem;
+  background: #fdfbff;
+  transition: all 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 4px rgba(124, 62, 237, 0.15);
+}
+
+/* Bouton œil */
+.input-group {
+  position: relative;
+}
+
+.input-group button[type="button"] {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.input-group button[type="button"]:hover {
+  background: #f3e8ff;
+}
+
+/* Petit texte sous le mot de passe */
+.input-group small {
+  display: block;
+  margin-top: 0.4rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* Bouton principal */
+.login-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  box-shadow: 0 10px 30px rgba(124, 62, 237, 0.35);
+  margin-top: 1rem;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(124, 62, 237, 0.45);
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Lien retour connexion */
+.switch-under-form {
+  margin-top: 2rem;
+  color: #666;
+}
+
+.switch-under-form p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.switch-btn.under-form {
+  background: none;
+  border: none;
+  color: #7c3aed;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.switch-btn.under-form:hover {
+  color: #5b21b6;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-section {
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+  }
+  
+  .logo-header {
+    font-size: 2rem;
+  }
+  
+  .book-icon {
+    font-size: 3rem;
+  }
+}

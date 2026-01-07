@@ -1,0 +1,767 @@
+/* ===================================
+   ADMIN DASHBOARD - STYLES MODERNES
+   Design harmonisé avec Student et Teacher
+=================================== */
+
+/* Import des styles de base */
+@import '../dashboard-base.css';
+
+/* Font family pour le dashboard admin */
+.admin-dashboard-wrapper {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Couleurs spécifiques admin - Violet EduNova */
+:root {
+  --admin-primary: #7c3aed;
+  --admin-primary-dark: #6d28d9;
+  --admin-primary-darker: #5b21b6;
+  --admin-gradient: linear-gradient(135deg, #7c3aed, #5b21b6);
+  --admin-gradient-soft: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+
+/* ===================================
+   TITRE DU DASHBOARD
+=================================== */
+.dashboard-title-section {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.dashboard-title-icon {
+  font-size: 2rem;
+  color: var(--admin-primary);
+}
+
+/* ===================================
+   WELCOME HERO SECTION
+=================================== */
+.welcome-hero-section {
+  background: var(--admin-gradient);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+  max-width: 100%;
+}
+
+.welcome-hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: 20%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-hero-content {
+  flex: 1;
+  z-index: 1;
+}
+
+.welcome-date {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  backdrop-filter: blur(10px);
+  text-transform: capitalize;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.welcome-title .highlight-name {
+  color: #fef08a;
+}
+
+.welcome-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+  margin: 0 0 1.5rem;
+  max-width: 500px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.welcome-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.welcome-btn.primary {
+  background: white;
+  color: var(--admin-primary-dark);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.welcome-btn.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-btn.secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.welcome-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.welcome-hero-visual {
+  z-index: 1;
+}
+
+.progress-ring-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+  transition: stroke-dasharray 1s ease-out;
+}
+
+.progress-ring-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+.progress-ring-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.progress-ring-label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* ===================================
+   STATISTICS CARDS - NEW DESIGN
+=================================== */
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.student-stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card-animated {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.stat-card-animated:nth-child(1) { animation-delay: 0.1s; }
+.stat-card-animated:nth-child(2) { animation-delay: 0.2s; }
+.stat-card-animated:nth-child(3) { animation-delay: 0.3s; }
+.stat-card-animated:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.student-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
+  border-color: var(--admin-primary);
+}
+
+.stat-card-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.stat-card-icon-wrapper svg {
+  width: 42px;
+  height: 42px;
+}
+
+.student-stat-card:hover .stat-card-icon-wrapper {
+  transform: scale(1.1);
+}
+
+/* Couleurs des icônes pour l'admin */
+.stat-card-icon-wrapper.users {
+  color: #7c3aed;
+}
+
+.stat-card-icon-wrapper.teachers {
+  color: #0ea5e9;
+}
+
+.stat-card-icon-wrapper.courses {
+  color: #f59e0b;
+}
+
+.stat-card-icon-wrapper.pending {
+  color: #ef4444;
+}
+
+.stat-card-content {
+  flex: 1;
+}
+
+.stat-card-content .stat-card-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.stat-card-content .stat-card-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.stat-card-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.stat-card-detail .detail-icon {
+  font-size: 0.9rem;
+  color: var(--admin-primary);
+}
+
+.student-highlight-card {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #fbbf24;
+}
+
+.student-highlight-card:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.2);
+}
+
+/* ===================================
+   QUICK ACTIONS SECTION
+=================================== */
+.quick-actions-section {
+  margin-bottom: 2rem;
+}
+
+.stats-header {
+  margin-bottom: 1.5rem;
+}
+
+.stats-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.5rem;
+}
+
+.stats-title-icon {
+  font-size: 1.75rem;
+  color: var(--admin-primary);
+}
+
+.stats-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.quick-action-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.quick-action-card:hover {
+  transform: translateX(5px);
+  border-color: var(--admin-primary);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.1);
+}
+
+.quick-action-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+/* Couleurs pour les actions rapides admin */
+.quick-action-icon.blue {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #2563eb;
+}
+
+.quick-action-icon.green {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #16a34a;
+}
+
+.quick-action-icon.purple {
+  background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+  color: #7c3aed;
+}
+
+.quick-action-icon.yellow {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #d97706;
+}
+
+.quick-action-icon.red {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #dc2626;
+}
+
+.quick-action-icon.teal {
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+  color: #0d9488;
+}
+
+.quick-action-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.quick-action-content p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0.25rem 0 0;
+}
+
+.quick-action-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+
+.quick-action-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.quick-action-arrow {
+  margin-left: auto;
+  color: #cbd5e1;
+  font-size: 1.25rem;
+  transition: all 0.3s;
+}
+
+.quick-action-card:hover .quick-action-arrow {
+  color: var(--admin-primary);
+  transform: translateX(5px);
+}
+
+/* ===================================
+   CONTENT CARDS
+=================================== */
+.student-content-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.student-content-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.content-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.content-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.content-card-title .title-icon {
+  color: var(--admin-primary);
+  font-size: 1.75rem;
+}
+
+.content-card-description {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ===================================
+   SIDEBAR CARDS
+=================================== */
+.student-sidebar-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+}
+
+.sidebar-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 1rem;
+}
+
+.sidebar-title-icon {
+  color: white;
+  background: var(--admin-gradient);
+  padding: 0.35rem;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ===================================
+   CONTENT GRID LAYOUT
+=================================== */
+.student-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.student-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.student-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===================================
+   ACTIVITY LIST
+=================================== */
+.student-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.student-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fafbfc;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.student-activity-item:hover {
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.activity-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.activity-item-details {
+  flex: 1;
+}
+
+.activity-item-action {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 0.25rem;
+}
+
+.activity-item-course {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0 0 0.25rem;
+}
+
+.activity-item-time {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.time-icon {
+  font-size: 0.8rem;
+}
+
+/* ===================================
+   OVERRIDE COLORS FOR ADMIN
+=================================== */
+.admin-dashboard-wrapper .student-primary-btn,
+.admin-dashboard-wrapper .modal-btn-save,
+.admin-dashboard-wrapper .modal-video-btn,
+.admin-dashboard-wrapper .edunova-icon,
+.admin-dashboard-wrapper .header-user-avatar,
+.admin-dashboard-wrapper .sidebar-nav-item.active,
+.admin-dashboard-wrapper .sidebar-title-icon {
+  background: var(--admin-gradient) !important;
+  color: white !important;
+}
+
+.admin-dashboard-wrapper .student-primary-btn:hover,
+.admin-dashboard-wrapper .modal-btn-save:hover,
+.admin-dashboard-wrapper .modal-video-btn:hover {
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+.admin-dashboard-wrapper .header-notification-badge {
+  background: var(--admin-gradient) !important;
+}
+
+.admin-dashboard-wrapper .sidebar-nav-item:hover {
+  background: #f3e8ff;
+  color: var(--admin-primary-dark);
+}
+
+.admin-dashboard-wrapper .menu-toggle-btn:hover {
+  background: var(--admin-primary-dark);
+  color: white;
+}
+
+.admin-dashboard-wrapper .header-icon-btn:hover {
+  color: var(--admin-primary-dark);
+}
+
+.admin-dashboard-wrapper .profile-dropdown-item:hover {
+  color: var(--admin-primary-dark);
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+@media (max-width: 1200px) {
+  .student-stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .quick-actions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .welcome-hero-section {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .welcome-hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  
+  .welcome-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .welcome-hero-visual {
+    margin-top: 1.5rem;
+  }
+  
+  .progress-ring-container {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .progress-ring-value {
+    font-size: 1.5rem;
+  }
+  
+  .student-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+  
+  .welcome-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .welcome-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+  
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome-hero-section {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  
+  .welcome-title {
+    font-size: 1.25rem;
+  }
+}

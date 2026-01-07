@@ -1,0 +1,284 @@
+/* TeacherPlanning.css - Styles spécifiques pour la page Planning */
+
+.planning-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.planning-stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #f3f4f6;
+}
+
+.planning-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.planning-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.planning-stat-value.purple {
+  color: #7c3aed;
+}
+
+.planning-stat-value.blue {
+  color: #2563eb;
+}
+
+.planning-stat-value.green {
+  color: #059669;
+}
+
+.planning-stat-label {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.planning-filters {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f3f4f6;
+}
+
+.planning-filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.planning-filter-btn {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  color: #6b7280;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.planning-filter-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.planning-filter-btn.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: white;
+  border-color: #7c3aed;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.session-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.2s;
+}
+
+.session-card:last-child {
+  border-bottom: none;
+}
+
+.session-card:hover {
+  background: #fafafa;
+}
+
+.session-card.past {
+  opacity: 0.7;
+}
+
+.session-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.session-icon.lecture {
+  background: #e9d5ff;
+  color: #7c3aed;
+}
+
+.session-icon.lab {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.session-icon.exam {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.session-icon.meeting {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.session-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.session-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.session-badge.completed {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.session-badge.lecture {
+  background: #e9d5ff;
+  color: #7c3aed;
+}
+
+.session-badge.lab {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.session-badge.exam {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.session-badge.meeting {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.session-course {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin: 0.25rem 0;
+}
+
+.session-description {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin: 0.25rem 0;
+}
+
+.session-meta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.session-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.session-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  color: #d1d5db;
+  margin: 0 auto 1rem;
+}
+
+.empty-state-text {
+  color: #6b7280;
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-action {
+  margin-top: 1rem;
+  color: #7c3aed;
+  font-weight: 500;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.empty-state-action:hover {
+  color: #6d28d9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .planning-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .session-card {
+    flex-direction: column;
+  }
+
+  .session-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .session-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .planning-filter-buttons {
+    flex-direction: column;
+  }
+
+  .planning-filter-btn {
+    width: 100%;
+  }
+}
