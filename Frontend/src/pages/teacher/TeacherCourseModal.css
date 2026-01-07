@@ -1,0 +1,44 @@
+/* Modal de création de cours - Styles spécifiques */
+
+.course-modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.course-modal-content {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 2rem !important;
+  max-width: 600px !important;
+  width: 90% !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  -webkit-filter: none !important;
+  position: relative !important;
+  z-index: 1001 !important;
+}
+
+/* S'assurer qu'aucun élément parent n'a de filtre */
+.teacher-dashboard-wrapper.modal-open,
+.teacher-dashboard-wrapper.modal-open .main-content-wrapper,
+.teacher-dashboard-wrapper.modal-open .student-main-content {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

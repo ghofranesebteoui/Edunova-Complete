@@ -35,6 +35,7 @@ import UserAvatar from "../../components/UserAvatar";
 import useUserProfile from "../../hooks/useUserProfile";
 import { courseService } from "../../services/courseService";
 import "./TeacherDashboard.css";
+import "./TeacherCourseModal.css";
 
 export default function TeacherCourses({ handleLogout }) {
   const navigate = useNavigate();
@@ -121,6 +122,7 @@ export default function TeacherCourses({ handleLogout }) {
     setTitle("");
     setDescription("");
     setContents([]);
+    setSidebarOpen(false); // Fermer le sidebar quand le modal s'ouvre
     setModalOpen(true);
   };
 
@@ -190,6 +192,7 @@ export default function TeacherCourses({ handleLogout }) {
     setTitle(course.title || "");
     setDescription(course.description || "");
     setContents([]);
+    setSidebarOpen(false); // Fermer le sidebar quand le modal s'ouvre
     setModalOpen(true);
   };
 
@@ -260,8 +263,8 @@ export default function TeacherCourses({ handleLogout }) {
   });
 
   return (
-    <div className={`teacher-dashboard-wrapper ${sidebarOpen ? "sidebar-active" : ""}`}>
-      {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)}></div>}
+    <div className={`teacher-dashboard-wrapper ${sidebarOpen && !modalOpen ? "sidebar-active" : ""} ${modalOpen ? "modal-open" : ""}`}>
+      {sidebarOpen && !modalOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)}></div>}
 
       <aside className={`sidebar-drawer ${sidebarOpen ? "sidebar-open" : ""}`}>
         <div className="sidebar-header">
@@ -850,6 +853,7 @@ export default function TeacherCourses({ handleLogout }) {
             alignItems: "center",
             justifyContent: "center",
             zIndex: 1000,
+            backdropFilter: "none",
           }}
           onClick={closeModal}
         >
@@ -865,6 +869,8 @@ export default function TeacherCourses({ handleLogout }) {
               maxHeight: "90vh",
               overflowY: "auto",
               boxShadow: "0 20px 60px rgba(0, 0, 0, 0.3)",
+              filter: "none",
+              backdropFilter: "none",
             }}
             onClick={(e) => e.stopPropagation()}
           >

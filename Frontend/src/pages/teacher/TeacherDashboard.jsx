@@ -619,7 +619,7 @@ export default function TeacherDashboard({ handleLogout = () => {} }) {
             <HiPlus className="sidebar-nav-icon" />
             <span>Créer un cours</span>
           </button>
-          <button className="sidebar-nav-item" onClick={() => { setSidebarOpen(false); navigate("/enseignant/ai-assistant"); }}>
+          <button className="sidebar-nav-item" onClick={() => { setSidebarOpen(false); navigate("/enseignant/ask"); }}>
             <HiSparkles className="sidebar-nav-icon" />
             <span>Assistant IA</span>
           </button>

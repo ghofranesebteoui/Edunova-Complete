@@ -47,6 +47,13 @@ export default function CoursesList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [viewMode, setViewMode] = useState("grid"); // "grid" ou "list"
   const [sortBy, setSortBy] = useState("recent"); // "recent", "name", "students"
+  
+  // États pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const [coursesPerPage] = useState(9); // 9 cours par page (3x3 en grille)
+  
+  // États pour animation des stats
+  const [animateStats, setAnimateStats] = useState(false);
 
   // Fonction pour obtenir l'URL complète de l'image de profil
   const getProfileImageUrl = (profileImage) => {
@@ -148,6 +155,9 @@ export default function CoursesList() {
       // Charger tous les cours publics
       const response = await fetch('http://localhost:5000/api/courses/public/all');
       const data = await response.json();
+      
+      console.log('Cours chargés:', data);
+      console.log('Exemple de cours:', data[0]);
       
       // Si l'utilisateur est connecté et est étudiant, vérifier les inscriptions
       const token = localStorage.getItem("token");
@@ -299,9 +309,43 @@ export default function CoursesList() {
       return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
     });
 
-  // Stats résumé
-  const totalStudents = courses.reduce((sum, c) => sum + (c.students_count || 0), 0);
-  const totalContents = courses.reduce((sum, c) => sum + (c.contents_count || 0), 0);
+  // Pagination
+  const indexOfLastCourse = currentPage * coursesPerPage;
+  const indexOfFirstCourse = indexOfLastCourse - coursesPerPage;
+  const currentCourses = filteredCourses.slice(indexOfFirstCourse, indexOfLastCourse);
+  const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+
+  // Stats résumé - Dynamiques basées sur les cours filtrés
+  const totalStudents = filteredCourses.reduce((sum, c) => sum + (c.students_count || 0), 0);
+  const totalContents = filteredCourses.reduce((sum, c) => sum + (c.contents_count || 0), 0);
+  const totalCourses = filteredCourses.length;
+
+  // Debug: afficher les stats
+  console.log('Stats dynamiques:', {
+    totalCourses,
+    totalStudents,
+    totalContents,
+    filteredCoursesCount: filteredCourses.length,
+    allCoursesCount: courses.length
+  });
+
+  // Changer de page
+  const paginate = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Réinitialiser la page lors d'une recherche
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, sortBy]);
+
+  // Animer les stats lors des changements
+  useEffect(() => {
+    setAnimateStats(true);
+    const timer = setTimeout(() => setAnimateStats(false), 500);
+    return () => clearTimeout(timer);
+  }, [totalCourses, totalStudents, totalContents]);
 
   // Si l'utilisateur n'est pas connecté, afficher une version simplifiée
   if (!user) {
@@ -345,8 +389,10 @@ export default function CoursesList() {
                     <HiBookOpen />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{courses.length}</span>
-                    <span className="stat-mini-label">Cours disponibles</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalCourses}</span>
+                    <span className="stat-mini-label">
+                      {searchTerm ? 'Cours trouvés' : 'Cours disponibles'}
+                    </span>
                   </div>
                 </div>
                 <div className="courses-stat-mini">
@@ -354,7 +400,7 @@ export default function CoursesList() {
                     <HiUserGroup />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{totalStudents}</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalStudents}</span>
                     <span className="stat-mini-label">Étudiants inscrits</span>
                   </div>
                 </div>
@@ -363,7 +409,7 @@ export default function CoursesList() {
                     <HiDocumentText />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{totalContents}</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalContents}</span>
                     <span className="stat-mini-label">Ressources</span>
                   </div>
                 </div>
@@ -459,8 +505,9 @@ export default function CoursesList() {
                 </button>
               </div>
             ) : (
-              <div className={`courses-grid ${viewMode}`}>
-                {filteredCourses.map(course => (
+              <>
+                <div className={`courses-grid ${viewMode}`}>
+                  {currentCourses.map(course => (
                   <div 
                     key={course.id} 
                     className={`course-card-new ${viewMode}`}
@@ -514,7 +561,59 @@ export default function CoursesList() {
                     </div>
                   </div>
                 ))}
-              </div>
+                </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="pagination-container">
+                    <button
+                      className="pagination-btn"
+                      onClick={() => paginate(currentPage - 1)}
+                      disabled={currentPage === 1}
+                    >
+                      <HiArrowLeft />
+                      Précédent
+                    </button>
+
+                    <div className="pagination-numbers">
+                      {[...Array(totalPages)].map((_, index) => {
+                        const pageNumber = index + 1;
+                        // Afficher seulement quelques pages autour de la page actuelle
+                        if (
+                          pageNumber === 1 ||
+                          pageNumber === totalPages ||
+                          (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                        ) {
+                          return (
+                            <button
+                              key={pageNumber}
+                              className={`pagination-number ${currentPage === pageNumber ? 'active' : ''}`}
+                              onClick={() => paginate(pageNumber)}
+                            >
+                              {pageNumber}
+                            </button>
+                          );
+                        } else if (
+                          pageNumber === currentPage - 2 ||
+                          pageNumber === currentPage + 2
+                        ) {
+                          return <span key={pageNumber} className="pagination-dots">...</span>;
+                        }
+                        return null;
+                      })}
+                    </div>
+
+                    <button
+                      className="pagination-btn"
+                      onClick={() => paginate(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                    >
+                      Suivant
+                      <HiArrowLeft style={{ transform: 'rotate(180deg)' }} />
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
           </div>
@@ -653,8 +752,10 @@ export default function CoursesList() {
                     <HiBookOpen />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{courses.length}</span>
-                    <span className="stat-mini-label">Cours créés</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalCourses}</span>
+                    <span className="stat-mini-label">
+                      {searchTerm ? 'Cours trouvés' : 'Cours créés'}
+                    </span>
                   </div>
                 </div>
                 <div className="courses-stat-mini">
@@ -662,7 +763,7 @@ export default function CoursesList() {
                     <HiUserGroup />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{totalStudents}</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalStudents}</span>
                     <span className="stat-mini-label">Étudiants inscrits</span>
                   </div>
                 </div>
@@ -671,7 +772,7 @@ export default function CoursesList() {
                     <HiDocumentText />
                   </div>
                   <div className="stat-mini-content">
-                    <span className="stat-mini-value">{totalContents}</span>
+                    <span className={`stat-mini-value ${animateStats ? 'updating' : ''}`}>{totalContents}</span>
                     <span className="stat-mini-label">Ressources</span>
                   </div>
                 </div>
@@ -770,8 +871,9 @@ export default function CoursesList() {
               </button>
             </div>
           ) : (
-            <div className={`courses-grid ${viewMode}`}>
-              {filteredCourses.map(course => (
+            <>
+              <div className={`courses-grid ${viewMode}`}>
+                {currentCourses.map(course => (
                 <div 
                   key={course.id} 
                   className={`course-card-new ${viewMode}`}
@@ -910,7 +1012,59 @@ export default function CoursesList() {
                   )}
                 </div>
               ))}
-            </div>
+              </div>
+
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="pagination-container">
+                  <button
+                    className="pagination-btn"
+                    onClick={() => paginate(currentPage - 1)}
+                    disabled={currentPage === 1}
+                  >
+                    <HiArrowLeft />
+                    Précédent
+                  </button>
+
+                  <div className="pagination-numbers">
+                    {[...Array(totalPages)].map((_, index) => {
+                      const pageNumber = index + 1;
+                      // Afficher seulement quelques pages autour de la page actuelle
+                      if (
+                        pageNumber === 1 ||
+                        pageNumber === totalPages ||
+                        (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                      ) {
+                        return (
+                          <button
+                            key={pageNumber}
+                            className={`pagination-number ${currentPage === pageNumber ? 'active' : ''}`}
+                            onClick={() => paginate(pageNumber)}
+                          >
+                            {pageNumber}
+                          </button>
+                        );
+                      } else if (
+                        pageNumber === currentPage - 2 ||
+                        pageNumber === currentPage + 2
+                      ) {
+                        return <span key={pageNumber} className="pagination-dots">...</span>;
+                      }
+                      return null;
+                    })}
+                  </div>
+
+                  <button
+                    className="pagination-btn"
+                    onClick={() => paginate(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                  >
+                    Suivant
+                    <HiArrowLeft style={{ transform: 'rotate(180deg)' }} />
+                  </button>
+                </div>
+              )}
+            </>
           )}
           
           </div> {/* Fin student-container */}
