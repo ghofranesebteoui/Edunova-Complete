@@ -181,10 +181,6 @@ Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou un
 
 Ce projet est sous licence MIT.
 
-## 👥 Auteurs
-
-- **Emna Benhazem** - [GitHub](https://github.com/EmnaBenhazem)
-
 ## 🙏 Remerciements
 
 Merci à tous les contributeurs et utilisateurs de la plateforme EduNova !
